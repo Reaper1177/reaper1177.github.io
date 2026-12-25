@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#f8f7f2" />
+    <title>404 · Page not found — Rasheed Alhaddad</title>
+    <link rel="icon" href="/assets/mark.svg" />
+    <style>
+      @font-face {
+        font-family: Tight;
+        src: url('/assets/intertight.woff2');
+        font-weight: 100 900;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: Instrument;
+        src: url('/editions/fonts/italic.woff2');
+        font-style: italic;
+        font-display: swap;
+      }
+      body {
+        margin: 0;
+        color: #161614;
+        background: #f8f7f2;
+        font:
+          500 18px/1.15 Tight,
+          Arial,
+          sans-serif;
+      }
+      main {
+        min-height: 100vh;
+        min-height: 100svh;
+        display: grid;
+        align-content: center;
+        text-align: center;
+        box-sizing: border-box;
+        padding-block: 36px;
+        overflow: hidden;
+      }
+      .code {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: min(42vw, 45svh, 420px);
+        line-height: 0.8;
+        font-weight: 550;
+        isolation: isolate;
+      }
+      .yarn {
+        position: absolute;
+        width: 100%;
+        height: 132%;
+        z-index: -1;
+        pointer-events: none;
+        fill: none;
+        stroke-width: 1.45;
+        overflow: visible;
+      }
+      /* Preserve the line weight even on the narrowest phones. */
+      @media (max-width: 600px) {
+        .yarn {
+          stroke-width: 2.5;
+        }
+      }
+      .blue {
+        color: #2041f6;
+      }
+      .orange {
+        color: #ff4619;
+      }
+      .knot {
+        width: 0.75em;
+        height: 0.75em;
+        /* Keep the landing area fixed as the threads and eyes spin inside it. */
+        margin-inline: 0.092em;
+      }
+      .ball {
+        width: 100%;
+        height: 100%;
+        position: relative;
+        display: flex;
+        gap: 0.032em;
+        justify-content: center;
+        align-items: center;
+        transform: rotate(-6deg);
+        background: radial-gradient(closest-side, #141411 68%, transparent 69%);
+      }
+      .knot img {
+        width: 125%;
+        height: 125%;
+        position: absolute;
+      }
+      .eye {
+        width: 0.073em;
+        height: 0.126em;
+        border-radius: 50%;
+        background: #f8f7f2;
+        display: grid;
+        place-items: center;
+        position: relative;
+      }
+      .eye::before {
+        content: '';
+        width: 54%;
+        height: 54%;
+        border-radius: inherit;
+        background: #141411;
+        transform: translateY(24%);
+      }
+      h1 {
+        margin: clamp(22px, 4.5vh, 68px) 0 0.32em;
+        font-weight: 520;
+        letter-spacing: -0.055em;
+        font-size: clamp(36px, min(5.8vw, 8svh), 94px);
+      }
+      em {
+        font:
+          italic 1.1em/1 Instrument,
+          Georgia,
+          serif;
+        letter-spacing: -0.035em;
+      }
+      nav {
+        display: flex;
+        justify-content: center;
+        gap: clamp(12px, 2vw, 38px);
+      }
+      a {
+        padding: 14px 8px;
+        color: inherit;
+        font-size: clamp(18px, 1.5vw, 26px);
+        letter-spacing: -0.025em;
+        text-decoration: none;
+      }
+      a:hover,
+      a:focus-visible {
+        text-decoration: underline;
+        text-underline-offset: 0.25em;
+      }
+      a:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 2px;
+      }
+      a span {
+        display: inline-block;
+        margin-inline: 3px;
+      }
+      /* The eyes follow the chosen way out, also when tabbing between links. */
+      main:has(a:first-child:is(:hover, :focus-visible)) .eye::before {
+        transform: translate(-36%, 22%);
+      }
+      main:has(a:last-child:is(:hover, :focus-visible)) .eye::before {
+        transform: translate(36%, 22%);
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        /* At 420 ms both loose ends reach the falling knot. Contract each
+           loop about its centre, then let the fours rock back on their feet.
+           Motion uses separate properties so keyboard focus can interrupt. */
+        .knot {
+          animation: catch 1.2s both;
+        }
+        .ball {
+          animation: spin 1.2s both;
+          transition: transform 0.55s cubic-bezier(0.22, 1.75, 0.4, 1);
+        }
+        .knot img {
+          animation: turn 7s 1.2s ease-in-out infinite;
+        }
+        .eye {
+          animation: blink 5.4s 1.25s infinite;
+        }
+        .eye::before {
+          transition: transform 0.16s ease-out;
+        }
+        .yarn g {
+          transform-origin: center;
+          transform-box: view-box;
+          animation:
+            cast 0.32s 0.1s ease-in backwards,
+            tension 0.86s 0.42s both;
+          transition: scale 0.55s cubic-bezier(0.22, 1.5, 0.42, 1);
+        }
+        .yarn .orange {
+          --dash: -1;
+        }
+        .four {
+          --tilt: -7deg;
+          transform-origin: center 90%;
+          animation: rock 0.8s 0.43s;
+        }
+        .four:last-child {
+          --tilt: 7deg;
+        }
+        main:has(a:first-child:is(:hover, :focus-visible)) .ball {
+          transform: translateX(-4%) rotate(-13deg);
+        }
+        main:has(a:last-child:is(:hover, :focus-visible)) .ball {
+          transform: translateX(4%) rotate(8deg);
+        }
+        main:has(a:first-child:is(:hover, :focus-visible)) .yarn .blue,
+        main:has(a:last-child:is(:hover, :focus-visible)) .yarn .orange {
+          scale: 1 0.57;
+        }
+        .code:has(.knot:hover) .yarn g {
+          scale: 1 0.78;
+        }
+        .knot:hover .ball {
+          transform: rotate(10deg) scale(1.05);
+        }
+        @keyframes cast {
+          from {
+            stroke-dasharray: 1 1;
+            stroke-dashoffset: var(--dash, 1);
+          }
+          to {
+            stroke-dasharray: 1 1;
+            stroke-dashoffset: 0;
+          }
+        }
+        @keyframes catch {
+          0% {
+            translate: 0 calc(-55svh - 1em);
+            animation-timing-function: cubic-bezier(0.47, 0, 0.76, 0.48);
+          }
+          35% {
+            translate: 0 0;
+            scale: 0.96 1.05;
+            animation-timing-function: ease-out;
+          }
+          43% {
+            translate: 0 0.105em;
+            scale: 1.08 0.91;
+          }
+          58% {
+            translate: 0 -0.05em;
+            scale: 0.98 1.03;
+          }
+          74% {
+            translate: 0 0.018em;
+          }
+          88% {
+            translate: 0 -0.006em;
+          }
+          100% {
+            translate: 0 0;
+            scale: 1;
+          }
+        }
+        @keyframes spin {
+          0% {
+            rotate: -105deg;
+            animation-timing-function: cubic-bezier(0.47, 0, 0.76, 0.48);
+          }
+          35% {
+            rotate: 8deg;
+            animation-timing-function: ease-out;
+          }
+          43% {
+            rotate: 17deg;
+          }
+          58% {
+            rotate: -9deg;
+          }
+          74% {
+            rotate: 4deg;
+          }
+          88% {
+            rotate: -1deg;
+          }
+          100% {
+            rotate: 0deg;
+          }
+        }
+        @keyframes tension {
+          0% {
+            transform: scaleY(0.19);
+          }
+          11% {
+            transform: translateY(10%) scaleY(0.35);
+          }
+          32% {
+            transform: translateY(-5%) scaleY(1.1);
+          }
+          54% {
+            transform: translateY(2%) scaleY(0.91);
+          }
+          76% {
+            transform: translateY(-0.65%) scaleY(1.025);
+          }
+          100% {
+            transform: none;
+          }
+        }
+        @keyframes rock {
+          0%,
+          100% {
+            transform: none;
+          }
+          18% {
+            transform: translateY(-0.046em) rotate(var(--tilt));
+          }
+          44% {
+            transform: rotate(calc(-0.28 * var(--tilt)));
+          }
+          69% {
+            transform: rotate(calc(0.12 * var(--tilt)));
+          }
+        }
+        @keyframes turn {
+          0%,
+          100% {
+            transform: rotate(0deg);
+          }
+          40% {
+            transform: rotate(9deg);
+          }
+          72% {
+            transform: rotate(-4deg);
+          }
+        }
+        @keyframes blink {
+          0%,
+          4%,
+          100% {
+            transform: scaleY(1);
+          }
+          2% {
+            transform: scaleY(0.08);
+          }
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="code" aria-hidden="true">
+        <svg class="yarn" viewBox="0 0 1440 360" preserveAspectRatio="none">
+          <g stroke="currentColor" class="blue">
+            <path
+              id="left"
+              pathLength="1"
+              d="M-16 98 C172 35 301 315 225 312 C111 308 312 39 540 130 S590 286 571 242 Q543 184 720 187"
+            />
+            <use href="#left" transform="translate(0 22) scale(1 .89)" opacity=".68" />
+            <use href="#left" transform="translate(0 -38) scale(1 1.18)" opacity=".48" />
+            <use href="#left" transform="translate(-28 11) scale(1.04 .97)" opacity=".58" />
+            <use href="#left" transform="translate(18 -15) scale(.975 1.05)" opacity=".4" />
+          </g>
+          <g stroke="currentColor" class="orange">
+            <path
+              id="right"
+              pathLength="1"
+              d="M720 185 C866 236 968 123 904 104 C828 82 869 316 1082 243 S1218 23 1161 59 C1061 125 1313 324 1460 218"
+            />
+            <use href="#right" transform="translate(0 19) scale(1 .9)" opacity=".68" />
+            <use href="#right" transform="translate(0 -25) scale(1 1.15)" opacity=".5" />
+            <use href="#right" transform="translate(-22 6) scale(1.03 .99)" opacity=".58" />
+            <use href="#right" transform="translate(14 -9) scale(.98 1.04)" opacity=".43" />
+          </g>
+        </svg>
+        <span class="four">4</span
+        ><span class="knot"
+          ><span class="ball"
+            ><img src="/editions/art/ink-mini.svg" alt="" /><span class="eye"></span
+            ><span class="eye"></span></span></span
+        ><span class="four">4</span>
+      </div>
+      <h1 aria-label="404. Page not found.">Page not <em>found</em>.</h1>
+      <nav aria-label="Portfolio">
+        <a href="/"><span aria-hidden="true" class="blue">←</span> Home</a>
+        <a href="/projects">Projects <span aria-hidden="true" class="orange">→</span></a>
+      </nav>
+    </main>
+  </body>
+</html>
