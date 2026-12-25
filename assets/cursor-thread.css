@@ -1,0 +1,1 @@
+.yarn-pointer,.yarn-trail{position:fixed;pointer-events:none;display:none;-webkit-user-select:none;user-select:none;left:0;top:0;z-index:20}.yarn-pointer{left:-16px;top:-12px;width:64px;height:64px;z-index:1100}html.yarn-mouse,html.yarn-mouse *{cursor:none!important}.yarn-mouse .yarn-pointer{display:block}
