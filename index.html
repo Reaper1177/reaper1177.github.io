@@ -5,9 +5,119 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Rasheed Alhaddad’s miniature house inspired by Al-Balad in Jeddah, with four open windows, each a room to look into">
 <link rel="canonical" href="https://rasheedalhaddad.com/"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="plane.svg"><script>document.documentElement.classList.add('scripts'); window.reads = new Promise((tell) => { const dot = new Image(); dot.onload = () => tell(dot.width === 1); dot.onerror = () => tell(false); setTimeout(tell, 1500); dot.src = 'data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAADrbWV0YQAAAAAAAAAhaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAAAAAAAOcGl0bQAAAAAAAQAAAB5pbG9jAAAAAEQAAAEAAQAAAAEAAAETAAAAHwAAAChpaW5mAAAAAAABAAAAGmluZmUCAAAAAAEAAGF2MDFDb2xvcgAAAABqaXBycAAAAEtpcGNvAAAAFGlzcGUAAAAAAAAAAQAAAAEAAAAQcGl4aQAAAAADCAgIAAAADGF2MUOBAAwAAAAAE2NvbHJuY2x4AAEADQAGgAAAABdpcG1hAAAAAAAAAAEAAQQBAoMEAAAAJ21kYXQSAAoIGAAGiAhoNCAyERrHh4XhzDDDAoAAAJA1jjpg'; }); /^#(?!garden$)./.test(location.hash) || document.head.append(Object.assign(document.createElement('link'), { rel: 'preload', as: 'image', href: 'assets/garden-small.avif', type: 'image/avif', media: '(max-aspect-ratio: 259/100)', fetchPriority: 'high' }));</script>
+<link rel="icon" href="plane.svg"><style> .scripts body:not(.enhanced) > :not(#opening){display: none;}#opening{position: fixed;inset: 0;overflow: auto;display: grid;place-content: safe center;justify-items: center;padding: 24px;background: #aac8d2;color: #1e2526;font: 600 100%/1.3 Helvetica,Arial,sans-serif;text-align: center;}#opening svg{display: block;width: clamp(150px,15vw,232px);height: auto;margin-bottom: 30px;overflow: visible;color: #33474a;transform: rotate(-9deg);}#opening img{position: absolute;width: 1px;height: 1px;opacity: 0;}#opening p{min-height: 1.1em;margin: 0;font-size: min(max(min(8.4vw,1.9rem),3.4vw),3rem);line-height: 1.1;letter-spacing: -0.045em;}#opening nav{display: flex;flex-wrap: wrap;justify-content: center;gap: 0 12px;margin-top: 14px;}#opening a{padding: 13px 16px;color: inherit;font-size: 1.0625rem;text-decoration: underline;text-decoration-thickness: 1px;text-underline-offset: 0.32em;}#opening a:hover{text-decoration-thickness: 2px;}#opening a:focus-visible,#late button:focus-visible{outline: 3px solid #1e2526;outline-offset: -3px;}@media (max-height: 420px){#opening svg{margin-bottom: 14px;}}@media (prefers-reduced-motion: no-preference){#opening{animation: opening-in 0.25s ease-out;}#opening .origami{animation: opening-hover 1.5s ease-in-out infinite alternate;}}@keyframes opening-in{from{opacity: 0;}}@keyframes opening-hover{to{transform: translate(3px,-4px);}}#late{display: flex;flex-wrap: wrap;align-items: center;justify-content: space-between;gap: 0 20px;padding: 6px clamp(22px,6vw,70px);background: #aac8d2;color: #1e2526;font: 600 1rem/1.4 Helvetica,Arial,sans-serif;}#late p{margin: 8px 0;}#late button{visibility: hidden;min-height: 44px;padding: 0;border: 0;background: none;color: inherit;font: inherit;cursor: pointer;text-decoration: underline;text-underline-offset: 0.32em;}.undressed body{visibility: hidden;}.bare body{margin: 0;background: #faf9f4;color: #1e2526;font: 1.0625rem/1.6 Helvetica,Arial,sans-serif;}.bare :is(main,header){max-width: 44rem;margin: auto;padding: 16px 22px;overflow-wrap: anywhere;}.bare :is(h1,h2,h3,h4){line-height: 1.2;}.bare a{color: #a83921;}.bare :is(nav,.ways) a{display: inline-block;padding: 10px 18px 10px 0;}.bare :is(.field,.view,.who,.show,.back,abbr){display: none;}</style><script>window.opening = ((sheet, house, plane) => {
+const root = document.documentElement;
+const link = document.createElement('link');
+const wear = () => { link.media = 'print'; link.rel = 'stylesheet'; };
+Object.assign(link, { as: 'style', href: sheet, fetchPriority: 'high' });
+link.relList?.supports?.('preload') ? (link.rel = 'preload') : wear();
+let dressed = false, open = null, begun = false, plain = false, held = false, left = false, soon, late, screen, bar;
+const enter = () => {
+begun = true;
+clearTimeout(soon);
+clearTimeout(late);
+screen?.remove();
+bar?.remove();
+root.classList.remove('bare');
+if (house) root.classList.add('scripts');
+link.media = 'all';
+try {
+open();
+} catch (e) {
+if (house && !document.body.classList.contains('enhanced')) settle(true);
+throw e;
+}
+};
+const start = () => {
+if (begun || !dressed || !open || held || left) return;
+plain ? offer('Open the house', enter) : enter();
+};
+const offer = (text, go) => {
+const button = bar.querySelector('button');
+button.textContent = text;
+button.onclick = go;
+button.style.visibility = 'visible';
+};
+const wait = () => {
+if (!document.body) return void (soon = setTimeout(wait, 50));
+screen = document.createElement('div');
+screen.id = 'opening';
+screen.innerHTML = plane + '<img alt="" src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2764%27 height=%2764%27/%3E"><p role="status"></p><nav aria-label="While you wait"><a href="text.html">Text version</a><a href="resume.html">Résumé PDF</a></nav>';
+document.body.prepend(screen);
+setTimeout(() => (screen.querySelector('p').textContent = 'Opening the house…'), 50);
+screen.addEventListener('pointerdown', () => {
+held = true;
+const free = () => { held = false; start(); };
+const lift = () => setTimeout(free, 60);
+addEventListener('pointerup', lift, { once: true });
+addEventListener('pointercancel', lift, { once: true });
+setTimeout(free, 1500);
+});
+screen.addEventListener('click', (e) => {
+if (e.target.closest('a') && !e.button && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) left = true;
+});
+};
+const settle = (failed) => {
+if (begun && document.body.classList.contains('enhanced')) return;
+clearTimeout(soon);
+clearTimeout(late);
+if (!plain) {
+plain = true;
+left = false;
+const inside = screen?.contains(document.activeElement);
+screen?.remove();
+root.classList.remove('scripts');
+dressed ? (link.media = 'all') : root.classList.add('bare');
+bar = document.createElement('div');
+bar.id = 'late';
+bar.innerHTML = '<p role="status"></p><button type="button"></button>';
+document.body.prepend(bar);
+const id = location.hash.slice(1);
+const place = id && (document.getElementById(id) || document.getElementById('read-' + id));
+if (place) place.scrollIntoView();
+if (inside) document.querySelector('.plain a')?.focus({ preventScroll: true });
+}
+bar.querySelector('p').textContent = failed ? 'The house didn’t load. Here is everything as text.' : 'The house is taking a while. Here is everything as text.';
+failed ? offer('Try again', () => location.reload()) : start();
+};
+link.onload = () => {
+if (link.rel === 'preload') return wear();
+if (dressed) return;
+dressed = true;
+if (!house) {
+clearTimeout(soon);
+root.classList.remove('undressed', 'bare');
+link.media = 'all';
+}
+begun ? catchUp() : start();
+};
+const catchUp = () => {
+link.media = 'all';
+dispatchEvent(new Event('resize'));
+};
+const bare = () => root.classList.replace('undressed', 'bare');
+link.onerror = () => (house ? settle(true) : bare());
+root.classList.add(house ? 'scripts' : 'undressed');
+document.head.append(link);
+if (house) {
+soon = setTimeout(wait, Math.max(300, 800 - performance.now()));
+late = setTimeout(settle, 10000);
+addEventListener('pageshow', (e) => { if (e.persisted) { left = false; start(); } });
+} else soon = setTimeout(bare, 1500);
+return {
+arrive: (run) => { open = run; start(); },
+done: () => {
+if (open || begun) return;
+if (!document.body.classList.contains('enhanced')) return settle(true);
+begun = true;
+clearTimeout(soon);
+clearTimeout(late);
+if (dressed) catchUp();
+},
+};
+})("style.css?v=7191f2748d", true, "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"flight\" viewBox=\"0 0 116 54\" aria-hidden=\"true\">\n    <path d=\"M-22 21C13 15 33 58 47 43C60 30 31 24 38 40Q47 55 77 26\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-dasharray=\"3.5 5\" stroke-linecap=\"round\"/>\n    <g class=\"origami\"><path fill=\"#e94b28\" d=\"M67 15 115 3 89 42 83 24Z\"/>\n    <path fill=\"#802512\" d=\"m83 24 32-21-25 26-8 8Z\"/><path fill=\"#f57539\" d=\"m87 25 28-22-15 37Z\"/><path fill=\"#b03618\" d=\"m82 37 5-12 5 6Z\"/><\/g>\n  <\/svg>");</script><script>window.reads = new Promise((tell) => { const dot = new Image(); dot.onload = () => tell(dot.width === 1); dot.onerror = () => tell(false); setTimeout(tell, 1500); dot.src = 'data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAADrbWV0YQAAAAAAAAAhaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAAAAAAAOcGl0bQAAAAAAAQAAAB5pbG9jAAAAAEQAAAEAAQAAAAEAAAETAAAAHwAAAChpaW5mAAAAAAABAAAAGmluZmUCAAAAAAEAAGF2MDFDb2xvcgAAAABqaXBycAAAAEtpcGNvAAAAFGlzcGUAAAAAAAAAAQAAAAEAAAAQcGl4aQAAAAADCAgIAAAADGF2MUOBAAwAAAAAE2NvbHJuY2x4AAEADQAGgAAAABdpcG1hAAAAAAAAAAEAAQQBAoMEAAAAJ21kYXQSAAoIGAAGiAhoNCAyERrHh4XhzDDDAoAAAJA1jjpg'; }); /^#(?!garden$)./.test(location.hash) || document.head.append(Object.assign(document.createElement('link'), { rel: 'preload', as: 'image', href: 'assets/garden-small.avif', type: 'image/avif', media: '(max-aspect-ratio: 259/100)', fetchPriority: 'high' }));</script>
 <link rel="preload" href="assets/intertight.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css"><script defer src="folio.js"></script></head><body><main class="plain" id="start"><h1>Rasheed <em>Alhaddad</em></h1><p>Computer Science at UCLA, expected 2029</p><p>I study computer science at UCLA. At Kanz I built checks for AI-written hiring posts. At Naghris I built a study site that let contributors publish their own lessons. I’m writing a chess engine in C.</p>
+<noscript><link rel="stylesheet" href="style.css?v=7191f2748d"></noscript><script defer src="folio.js?v=147c26a4cc" onload="opening.done()" onerror="opening.done()"></script></head><body><main class="plain" id="start"><h1>Rasheed <em>Alhaddad</em></h1><p>Computer Science at UCLA, expected 2029</p><p>I study computer science at UCLA. At Kanz I built checks for AI-written hiring posts. At Naghris I built a study site that let contributors publish their own lessons. I’m writing a chess engine in C.</p>
 <nav aria-label="Sections"><a href="#education">Education</a><a href="#roles">Experience</a><a href="#projects">Projects</a><a href="#leadership">Leadership</a><a href="#skills">Skills</a><a href="#about">About me</a><a href="#contact">Contact</a><a href="resume.html">Résumé PDF</a><a href="text.html">Text version</a></nav>
 <section id="education"><h2>Education</h2><div><p><strong>University of California, Los Angeles</strong><br>B.S. in Computer Science<br>Expected 2029</p></div></section>
 <section id="roles"><h2>Engineering experience</h2><div><article id="read-kanz"><h3>Kanz (Kenz and Jobs for Humanity), Riyadh, remote</h3><p>AI Engineer &amp; Full-Stack Developer Intern, May – Aug 2025</p><p>I built a multi-agent system that turned activity on a hiring platform into posts for its website, LinkedIn and X.</p><p>I added a validation step before posts were scheduled. It checked the facts, the consistency of the story and the quality of the writing.</p><p>Agents: I built agents that collected platform statistics, spotted hiring trends, wrote stories, generated images and scheduled the posts.</p><p>Integration: I connected the stories and images to the website’s front end and CMS, working with the engineering and marketing teams.</p><p>Tools: LangChain, AutoGen, n8n</p></article><article id="read-naghris"><h3>Naghris, Jeddah, remote</h3><p>Full-Stack Website Developer, Nov 2024 – Feb 2025</p><p>I built a study site for Saudi high school students preparing for Qiyas, the SAT and TOEFL.</p><p>I kept the lessons in Firebase, so a contributor could sign in, add one, and have it appear on the course page without a code change.</p><p>Backend: I set up the hosting, user accounts and course database in Firebase.</p><p>Course pages: I built responsive course pages in Tailwind CSS and improved the navigation with the content creators.</p><p>Tools: Firebase, Tailwind CSS</p></article><article id="read-kaust"><h3>KAUST SANDS Lab, Saudi Arabia</h3><p>Research Intern, Jul – Aug 2023</p><p>I tested federated learning, where many devices train one model together, on LattePanda and Orange Pi boards.</p><p>I wrote a Bash script that deployed the code, started training and collected the results across devices.</p><p>Device limits: I looked at which devices could run the training and at the limits of low-power hardware.</p><p>Research paper: I wrote up the framework trade-offs and deployment recommendations. The paper is unpublished.</p><p>Tools: Python, Bash, Linux, Flower, FedML</p></article></div></section>

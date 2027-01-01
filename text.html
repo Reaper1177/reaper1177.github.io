@@ -1,4 +1,114 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ebedf0"><meta name="robots" content="noindex"><title>Résumé, Rasheed Alhaddad</title><meta name="description" content="I study computer science at UCLA and build AI and web tools. See my work, and the chess engine I’m writing in C, in a miniature house or as text."><link rel="icon" href="plane.svg"><link rel="preload" href="assets/baskervville.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/intertight.woff2" as="font" type="font/woff2" crossorigin><script>window.early = {}; for (const f of ["assets/bubbles.mesh"]) (early[f] = fetch(f)).catch(() => {});</script><link rel="stylesheet" href="resume.css"><script defer src="resume.js"></script></head><body><header class="bar"><a class="name" href="#all">Rasheed Alhaddad</a><p class="degree">B.S. in Computer Science, <span>University of California, Los Angeles</span><abbr title="University of California, Los Angeles">UCLA</abbr>, expected 2029</p><a class="who" href="#all">All bubbles</a>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ebedf0"><meta name="robots" content="noindex"><title>Résumé, Rasheed Alhaddad</title><meta name="description" content="I study computer science at UCLA and build AI and web tools. See my work, and the chess engine I’m writing in C, in a miniature house or as text."><link rel="icon" href="plane.svg"><link rel="preload" href="assets/baskervville.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/intertight.woff2" as="font" type="font/woff2" crossorigin><script>window.early = {}; for (const f of ["assets/bubbles.mesh"]) (early[f] = fetch(f)).catch(() => {});</script><style> .undressed body{visibility: hidden;}.bare body{margin: 0;background: #faf9f4;color: #1e2526;font: 1.0625rem/1.6 Helvetica,Arial,sans-serif;}.bare :is(main,header){max-width: 44rem;margin: auto;padding: 16px 22px;overflow-wrap: anywhere;}.bare :is(h1,h2,h3,h4){line-height: 1.2;}.bare a{color: #a83921;}.bare :is(nav,.ways) a{display: inline-block;padding: 10px 18px 10px 0;}.bare :is(.field,.view,.who,.show,.back,abbr){display: none;}</style><script>window.opening = ((sheet, house, plane) => {
+const root = document.documentElement;
+const link = document.createElement('link');
+const wear = () => { link.media = 'print'; link.rel = 'stylesheet'; };
+Object.assign(link, { as: 'style', href: sheet, fetchPriority: 'high' });
+link.relList?.supports?.('preload') ? (link.rel = 'preload') : wear();
+let dressed = false, open = null, begun = false, plain = false, held = false, left = false, soon, late, screen, bar;
+const enter = () => {
+begun = true;
+clearTimeout(soon);
+clearTimeout(late);
+screen?.remove();
+bar?.remove();
+root.classList.remove('bare');
+if (house) root.classList.add('scripts');
+link.media = 'all';
+try {
+open();
+} catch (e) {
+if (house && !document.body.classList.contains('enhanced')) settle(true);
+throw e;
+}
+};
+const start = () => {
+if (begun || !dressed || !open || held || left) return;
+plain ? offer('Open the house', enter) : enter();
+};
+const offer = (text, go) => {
+const button = bar.querySelector('button');
+button.textContent = text;
+button.onclick = go;
+button.style.visibility = 'visible';
+};
+const wait = () => {
+if (!document.body) return void (soon = setTimeout(wait, 50));
+screen = document.createElement('div');
+screen.id = 'opening';
+screen.innerHTML = plane + '<img alt="" src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2764%27 height=%2764%27/%3E"><p role="status"></p><nav aria-label="While you wait"><a href="text.html">Text version</a><a href="resume.html">Résumé PDF</a></nav>';
+document.body.prepend(screen);
+setTimeout(() => (screen.querySelector('p').textContent = 'Opening the house…'), 50);
+screen.addEventListener('pointerdown', () => {
+held = true;
+const free = () => { held = false; start(); };
+const lift = () => setTimeout(free, 60);
+addEventListener('pointerup', lift, { once: true });
+addEventListener('pointercancel', lift, { once: true });
+setTimeout(free, 1500);
+});
+screen.addEventListener('click', (e) => {
+if (e.target.closest('a') && !e.button && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) left = true;
+});
+};
+const settle = (failed) => {
+if (begun && document.body.classList.contains('enhanced')) return;
+clearTimeout(soon);
+clearTimeout(late);
+if (!plain) {
+plain = true;
+left = false;
+const inside = screen?.contains(document.activeElement);
+screen?.remove();
+root.classList.remove('scripts');
+dressed ? (link.media = 'all') : root.classList.add('bare');
+bar = document.createElement('div');
+bar.id = 'late';
+bar.innerHTML = '<p role="status"></p><button type="button"></button>';
+document.body.prepend(bar);
+const id = location.hash.slice(1);
+const place = id && (document.getElementById(id) || document.getElementById('read-' + id));
+if (place) place.scrollIntoView();
+if (inside) document.querySelector('.plain a')?.focus({ preventScroll: true });
+}
+bar.querySelector('p').textContent = failed ? 'The house didn’t load. Here is everything as text.' : 'The house is taking a while. Here is everything as text.';
+failed ? offer('Try again', () => location.reload()) : start();
+};
+link.onload = () => {
+if (link.rel === 'preload') return wear();
+if (dressed) return;
+dressed = true;
+if (!house) {
+clearTimeout(soon);
+root.classList.remove('undressed', 'bare');
+link.media = 'all';
+}
+begun ? catchUp() : start();
+};
+const catchUp = () => {
+link.media = 'all';
+dispatchEvent(new Event('resize'));
+};
+const bare = () => root.classList.replace('undressed', 'bare');
+link.onerror = () => (house ? settle(true) : bare());
+root.classList.add(house ? 'scripts' : 'undressed');
+document.head.append(link);
+if (house) {
+soon = setTimeout(wait, Math.max(300, 800 - performance.now()));
+late = setTimeout(settle, 10000);
+addEventListener('pageshow', (e) => { if (e.persisted) { left = false; start(); } });
+} else soon = setTimeout(bare, 1500);
+return {
+arrive: (run) => { open = run; start(); },
+done: () => {
+if (open || begun) return;
+if (!document.body.classList.contains('enhanced')) return settle(true);
+begun = true;
+clearTimeout(soon);
+clearTimeout(late);
+if (dressed) catchUp();
+},
+};
+})("resume.css?v=5511db0365");</script><noscript><link rel="stylesheet" href="resume.css?v=5511db0365"></noscript><script defer src="resume.js?v=a36efd0277"></script></head><body><header class="bar"><a class="name" href="#all">Rasheed Alhaddad</a><p class="degree">B.S. in Computer Science, <span>University of California, Los Angeles</span><abbr title="University of California, Los Angeles">UCLA</abbr>, expected 2029</p><a class="who" href="#all">All bubbles</a>
 <nav aria-label="Shortcuts"><a class="view" href="#overview"><span><span class="wide">Work </span>summary</span></a><a href="resume.html#text">Résumé PDF</a><a class="house" href="./"><span>House<span class="wide"> version</span></span></a></nav></header>
 <main><h1 tabindex="-1"><span>Rasheed</span> <span>Alhaddad</span></h1>
 <nav class="field" id="all" aria-label="Work, skills and contact"><a class="item" href="#kanz" style="--film:#5f8dff"><i class="hold"></i><b>Kanz</b><span>AI engineering intern</span></a><a class="item" href="#naghris" style="--film:#ffc83a"><i class="hold"></i><b>Naghris</b><span>Full-stack developer</span></a><a class="item" href="#kaust" style="--film:#3fd98a"><i class="hold"></i><b>KAUST</b><span>Edge ML research</span></a><a class="item" href="#ucla" style="--film:#ff5b4d"><i class="hold"></i><b>SASA</b><span>UCLA events</span></a><a class="item" href="#quantum" style="--film:#a583ff"><i class="hold"></i><b>Quantum Labs</b><span>3D printing</span></a><a class="item" href="#first" style="--film:#ff6fae"><i class="hold"></i><b>FIRST Robotics</b><span>Team leader</span></a><a class="item" href="#skills" style="--film:#2fd0dc"><i class="hold"></i><b>Skills</b><span>Tools and languages</span></a><a class="item" href="#contact" style="--film:#ff9a3d"><i class="hold"></i><b>Contact</b><span>Email and LinkedIn</span></a></nav>

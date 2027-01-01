@@ -1,3 +1,4 @@
+(window.opening?.arrive||((run)=>run()))(()=>{
 (() => {
 const body = document.body, root = document.documentElement;
 const canvas = Object.assign(document.createElement('canvas'), { className: 'air' });
@@ -643,3 +644,5 @@ const id = here();
 };
 start().catch((e) => { dead = true; ready = false; plain(); canvas.remove(); console.info('Without the cubes:', e.message); });
 })();
+
+});
